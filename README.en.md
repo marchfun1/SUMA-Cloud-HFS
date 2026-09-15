@@ -32,11 +32,12 @@ Cloud-HFS provides a graphical interface for HTTP file sharing and guest uploads
 ## Features
 
 ### 📂 Share Management
-- Windows desktop graphical interface.
+- Windows desktop graphical interface that stays resident in the system tray upon closing for instant reopening.
 - Share entire folders, specific files, or URLs, with multi-select batch add support.
-- Multi-level virtual directory management for flexible sharing structure.
+- Real-time path existence verification: automatically checks local paths upon enabling shares or starting the service; displays alerts and marks items as "Lost" if moved or deleted to prevent publishing broken links.
+- Multi-level virtual directory management with recursive sub-item checks and cascading disable protection.
 - Enable, disable, delete, and drag-sort upload folders alongside other share items.
-- Supports import and export of settings and share items.
+- Supports import and export of settings and share items (with native file save dialogs).
 
 ### 📤 Guest Uploads
 - Create separate upload folders and public upload links for different purposes.
@@ -44,31 +45,45 @@ Cloud-HFS provides a graphical interface for HTTP file sharing and guest uploads
 - Select multiple files at once and view per-file and overall transfer progress.
 - Duplicate filenames receive numbered suffixes instead of overwriting existing files.
 - Optionally let guests browse and download completed uploads.
+- Public upload pages fully support trilingual localization and dark/light theme switching.
+
+### 🎬 Media Streaming (Plus)
+- Supports audio and high-definition video playback in a new browser tab via HTTP Range streaming with seamless progress seeking.
+- Distinct action buttons (purple for Play, blue for Download, green for View) clearly separate online preview from local downloading.
+- Automatic loading for same-directory `.srt` and `.vtt` video subtitles, with customizable font size, position, text color, and background opacity.
+- Smart video codec compatibility detection (H.264 and HEVC/H.265).
+- Media streaming strictly respects global bandwidth limits, per-user rate limiting, and concurrent connection caps.
 
 ### 🌐 Remote Sharing
 - Displays LAN access URL and QR Code.
 - Service binds to LAN IP by default, with Windows offline environment fallback detection.
 - Create temporary remote sharing URLs via Cloudflare Tunnel (**free, no registration, no Cloudflare account needed**).
-- On-demand short URL generation (`suma.tw`).
+- Cloudflare component download features official SHA-256 Checksum integrity verification and secure updates.
+- On-demand short URL generation (`suma.tw`), automatically cleaned up when remote sharing is stopped.
 
-### 📥 Download Experience
+### 📥 Download & Browsing Experience
+- **Dual List & Thumbnail View Modes**: The public download page supports toggling between list and thumbnail views, automatically saving visitor preferences in browser storage.
+- **Smart Thumbnail Generation & Caching**: Image and video thumbnails are generated on-demand as WebP caches by the server, while other file types display pure vector SVG icons; supports one-click cache clearing from the admin console.
+- **Batch ZIP Packaging Download**: Check multiple files and folders to download as a real-time streamed ZIP64 archive (with file count and total size safeguards).
+- **Intuitive Pagination Navigation**: Page navigation supports clickable numbered buttons (`1 2 3...`), ellipsis collapse, active theme highlighting, and responsive mobile layout.
+- **Dark/Light Theme Toggle**: Public download and upload pages provide an instant dark/light mode toggle (☀️ / 🌙), remembering visual preferences via cookies.
 - Supports download speed limits (global / per-user dynamic allocation) and HTTP Range resumable downloads.
-- Download password protection to secure shared content.
-- Customizable HTTP sharing service logo on download page.
-- Responsive download page for desktop, tablet, and mobile.
-- "Back to top" floating button on download page for long list navigation.
+- Customizable HTTP sharing service logo on download page and "Back to Top" floating button.
 
-### ⚙️ System and Settings
+### ⚙️ System & Desktop Integration
+- System tray menu supports dynamic toggling between "Start Sharing Service" and "Stop Sharing Service", keeping in sync with the background daemon.
+- Safe exit confirmation prompt when quitting while file sharing is active to prevent accidental interruptions.
 - Sidebar displays real-time connection count and download traffic.
-- Review download and upload results, refresh the list, export CSV, or clear records.
+- Review download and upload audit records, manual refresh, export UTF-8 BOM CSV, or clear records.
 - Supports Traditional Chinese, Simplified Chinese, and English interface; auto-detects system language on first launch.
 - Automatic update check on startup: daily, weekly, or monthly frequency.
 
-### 🔒 Security and Management Protection
-- Separate admin, download, and upload passwords protect different entry points.
+### 🔒 Security and Access Protection
+- **Argon2id Password Hashing**: Admin passwords are saved using the Argon2id slow hashing algorithm with random salts for strong protection against brute-force attacks.
+- **HMAC-Signed Secure Cookies**: Public download and folder password authentications issue time-limited HMAC-signed cookies (with HttpOnly, SameSite, and Secure flags), preventing plaintext leakage and script access.
+- **SSRF & Injection Protection**: URL metadata endpoints strictly filter private IP ranges and loopback; admin outputs are thoroughly HTML-escaped against XSS.
+- **Path & Hierarchy Protection**: Sensitive system directories (Windows, Linux, macOS) are strictly blocked; disabling a parent folder automatically cascades to disable all sub-items.
 - Remote administration is LAN-only by default and requires an admin password before external access can be enabled.
-- Common system and sensitive paths are blocked when you add shares, reducing accidental exposure.
-- The sharing service can keep running after you close the Windows management window.
 
 ---
 

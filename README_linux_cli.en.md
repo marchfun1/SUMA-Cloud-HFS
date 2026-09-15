@@ -81,9 +81,10 @@ After the CLI version is started, it will set up a lightweight web-based admin p
 - **Default URL**: `http://localhost:1666`
 - **Remote or LAN Administration**: Replace `localhost` in the URL with the actual IP address of the Linux server (e.g., `http://192.168.1.100:1666`).
 - **Default File System Starting Path**: When adding shared items in the web panel, the file browser will start from the home directory (`$HOME`) of the user running the daemon.
-- **Sensitive Path Protection**: The system automatically protects and blocks sensitive system paths (such as `/etc`, `/proc`, root `/`, etc.) to ensure server data safety.
+- **Path Existence Checks & System Protection**: Automatically verifies local paths when enabling shares or starting services, alerting if items have moved or been deleted; blocks sensitive system paths (such as `/etc`, `/proc`, root `/`, etc.) to ensure server security.
+- **Enhanced Visitor & Download Experience**: Visitors enjoy list/thumbnail dual view modes, server-side WebP thumbnail caching, real-time streamed ZIP64 batch downloads, dark/light theme switching, intuitive page navigation, and Plus media streaming playback with subtitle support.
 
-> **⚠️ Security Recommendation:** After logging in for the first time, make sure to set the "Admin Password" in the "Settings" page to prevent unauthorized access to your file administration back-office.
+> **⚠️ Security Recommendation:** After logging in for the first time, make sure to set the "Admin Password" in the "Settings" page (secured via Argon2id slow hashing and HMAC-signed cookies) to prevent unauthorized access to your file administration back-office.
 
 ---
 
@@ -100,7 +101,7 @@ On Linux, system configurations and database are stored in the user's `.config` 
 If you need to share files with users outside your local area network (LAN), you can use the built-in Cloudflare Tunnel for intranet penetration:
 1. Log in to the Web admin interface using your browser.
 2. Go to the **"Cloudflare Tunnel"** page.
-3. Click **"Start Remote Sharing"** (the system will automatically download and install the `cloudflared` component on the first run).
+3. Click **"Start Remote Sharing"** (the system will automatically download and verify the `cloudflared` component using official SHA-256 Checksums on first run).
 4. After the tunnel is successfully established, copy the public URL, or click to get a dedicated `suma.tw` short URL to share with your friends.
 
 ---
