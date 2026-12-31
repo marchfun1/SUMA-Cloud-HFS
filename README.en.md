@@ -32,7 +32,7 @@ Cloud-HFS provides a graphical interface for HTTP file sharing and guest uploads
 ## Features
 
 ### 📂 Share Management
-- Windows desktop graphical interface that stays resident in the system tray upon closing for instant reopening.
+- Windows and macOS (Apple Silicon / Intel dual builds) desktop graphical interface that stays resident in the system tray / menu bar upon closing for instant reopening.
 - Share entire folders, specific files, or URLs, with multi-select batch add support.
 - Real-time path existence verification: automatically checks local paths upon enabling shares or starting the service; displays alerts and marks items as "Lost" if moved or deleted to prevent publishing broken links.
 - Multi-level virtual directory management with recursive sub-item checks and cascading disable protection.
@@ -84,12 +84,6 @@ Cloud-HFS provides a graphical interface for HTTP file sharing and guest uploads
 - **SSRF & Injection Protection**: URL metadata endpoints strictly filter private IP ranges and loopback; admin outputs are thoroughly HTML-escaped against XSS.
 - **Path & Hierarchy Protection**: Sensitive system directories (Windows, Linux, macOS) are strictly blocked; disabling a parent folder automatically cascades to disable all sub-items.
 - Remote administration is LAN-only by default and requires an admin password before external access can be enabled.
-
----
-
-## Beta Test Version
-
-Beta test versions may have a usage expiry date. This is not a paywall — the purpose is to keep testers on a recent version so they can report issues and help improve stability, security, and overall experience. When the expiry approaches, the program preserves the ability to export settings, so users can save their configuration before updating to the latest version.
 
 ---
 

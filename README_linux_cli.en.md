@@ -8,19 +8,19 @@ This guide will walk you through downloading, deploying, and using **SUMA Cloud-
 
 ## 📥 Download Linux CLI Binary
 
-The GitHub Release download links are currently available (using version 0.10.5 as an example):
+The GitHub Release download links are available (using version 1.0.0 as an example):
 
-- **Linux x86_64 (64-bit) Test Version Download:**
-  [https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/01005/SUMA-Cloud-HFS_0.10.5.Beta_Linux-CLI_amd64.tar.gz](https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/01005/SUMA-Cloud-HFS_0.10.5.Beta_Linux-CLI_amd64.tar.gz)
+- **Linux x86_64 (64-bit) Version Download:**
+  [https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/1.0.0/SUMA-Cloud-HFS_1.0.0_Linux-CLI_amd64.tar.gz](https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/1.0.0/SUMA-Cloud-HFS_1.0.0_Linux-CLI_amd64.tar.gz)
 
 You can download it directly in your Linux terminal using `wget` or `curl` commands:
 
 ```bash
 # Download using wget
-wget "https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/01005/SUMA-Cloud-HFS_0.10.5.Beta_Linux-CLI_amd64.tar.gz"
+wget "https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/1.0.0/SUMA-Cloud-HFS_1.0.0_Linux-CLI_amd64.tar.gz"
 
 # Or download using curl
-curl -L -O "https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/01005/SUMA-Cloud-HFS_0.10.5.Beta_Linux-CLI_amd64.tar.gz"
+curl -L -O "https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/1.0.0/SUMA-Cloud-HFS_1.0.0_Linux-CLI_amd64.tar.gz"
 ```
 
 ---
@@ -30,8 +30,8 @@ curl -L -O "https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/01005/
 Once downloaded, extract the archive to your home folder. The executable will be located in `~/cloud-hfs/`.
 
 ```bash
-# Extract the tar.gz file to your home folder (using version 0.10.5 as an example)
-tar -zxvf "SUMA-Cloud-HFS_0.10.5.Beta_Linux-CLI_amd64.tar.gz" -C ~
+# Extract the tar.gz file to your home folder (using version 1.0.0 as an example)
+tar -zxvf "SUMA-Cloud-HFS_1.0.0_Linux-CLI_amd64.tar.gz" -C ~
 
 # Grant execution permissions
 chmod +x ~/cloud-hfs/Cloud-HFS

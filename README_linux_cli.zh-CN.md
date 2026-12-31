@@ -8,19 +8,19 @@
 
 ## 📥 下载 Linux CLI 可执行文件
 
-目前提供测试版本的 GitHub Release 下载链接（以 0.10.5 版本为例）：
+提供 GitHub Release 下载链接（以 1.0.0 版本为例）：
 
-- **Linux x86_64 (64位) 测试版本下载：**
-  [https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/01005/SUMA-Cloud-HFS_0.10.5.Beta_Linux-CLI_amd64.tar.gz](https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/01005/SUMA-Cloud-HFS_0.10.5.Beta_Linux-CLI_amd64.tar.gz)
+- **Linux x86_64 (64位) 版本下载：**
+  [https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/1.0.0/SUMA-Cloud-HFS_1.0.0_Linux-CLI_amd64.tar.gz](https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/1.0.0/SUMA-Cloud-HFS_1.0.0_Linux-CLI_amd64.tar.gz)
 
 您可以直接在 Linux 终端中使用 `wget` 或 `curl` 命令进行下载：
 
 ```bash
 # 使用 wget 下载
-wget "https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/01005/SUMA-Cloud-HFS_0.10.5.Beta_Linux-CLI_amd64.tar.gz"
+wget "https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/1.0.0/SUMA-Cloud-HFS_1.0.0_Linux-CLI_amd64.tar.gz"
 
 # 或使用 curl 下载
-curl -L -O "https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/01005/SUMA-Cloud-HFS_0.10.5.Beta_Linux-CLI_amd64.tar.gz"
+curl -L -O "https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/1.0.0/SUMA-Cloud-HFS_1.0.0_Linux-CLI_amd64.tar.gz"
 ```
 
 ---
@@ -30,8 +30,8 @@ curl -L -O "https://github.com/marchfun1/SUMA-Cloud-HFS/releases/download/01005/
 下载完成后，请先将压缩包解压至家目录；可执行文件会位于 `~/cloud-hfs/`。
 
 ```bash
-# 解压 tar.gz 至家目录 (以 0.10.5 版本为例)
-tar -zxvf "SUMA-Cloud-HFS_0.10.5.Beta_Linux-CLI_amd64.tar.gz" -C ~
+# 解压 tar.gz 至家目录 (以 1.0.0 版本为例)
+tar -zxvf "SUMA-Cloud-HFS_1.0.0_Linux-CLI_amd64.tar.gz" -C ~
 
 # 赋予执行权限
 chmod +x ~/cloud-hfs/Cloud-HFS
